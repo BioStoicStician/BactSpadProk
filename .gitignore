@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.env
+.DS_Store
+*:Zone.Identifier
+Fastq_Dirs/
+Fasta_Dirs/
+Fasta_Files/
+Prokka_Annotated_Dirs/
+Prokka_Annotated_Files/

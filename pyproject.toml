@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prokforge"
+version = "1.0.0"
+description = "Automated batch prokaryotic genome assembly (SPAdes) and annotation (Prokka) CLI toolkit."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+authors = [
+    { name = "Sakib Abrar Hossain" }
+]
+keywords = ["bioinformatics", "genomics", "ngs", "spades", "prokka", "genome-assembly", "genome-annotation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = []
+
+[project.scripts]
+prokforge = "prokforge.cli:main"
+prokforge-assemble = "prokforge.cli:assemble_entry"
+prokforge-annotate = "prokforge.cli:annotate_entry"
+
+[tool.setuptools.packages.find]
+include = ["prokforge*"]
