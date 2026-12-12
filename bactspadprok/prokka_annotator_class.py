@@ -89,7 +89,7 @@ class Prokka_Annotator_Class:
         if not self.dry_run and shutil.which("prokka") is None:
             raise EnvironmentError(
                 "prokka was not found on PATH. "
-                "Activate your bioinformatics Conda environment (e.g. `conda activate prokforge`)."
+                "Activate your bioinformatics Conda environment (e.g. `conda activate bactspadprok`)."
             )
 
         if not self.dry_run:
@@ -127,7 +127,7 @@ class Prokka_Annotator_Class:
             terminal_command_local = shlex.join(command_list)
 
             print("=" * 85)
-            print(f"  PROKFORGE :: PROKKA ANNOTATION  [{index}/{total_files}]")
+            print(f"  BACTSPADPROK :: PROKKA ANNOTATION  [{index}/{total_files}]")
             print(f"  FASTA File    : {each_fasta_file}")
             print(f"  Sample Prefix : {sample_prefix}")
             print(f"  Command       : {terminal_command_local}")
@@ -152,7 +152,7 @@ class Prokka_Annotator_Class:
                 summary["failed"].append(sample_prefix)
 
         print(
-            f"\n[ProkForge] Prokka batch summary: "
+            f"\n[BactSpadProk] Prokka batch summary: "
             f"{len(summary['succeeded'])} succeeded, "
             f"{len(summary['skipped'])} skipped, "
             f"{len(summary['failed'])} failed."

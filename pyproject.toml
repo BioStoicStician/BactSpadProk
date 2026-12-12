@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "prokforge"
+name = "bactspadprok"
 version = "1.0.0"
 description = "Automated batch prokaryotic genome assembly (SPAdes) and annotation (Prokka) CLI toolkit."
 readme = "README.md"
@@ -25,9 +25,9 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-prokforge = "prokforge.cli:main"
-prokforge-assemble = "prokforge.cli:assemble_entry"
-prokforge-annotate = "prokforge.cli:annotate_entry"
+bactspadprok = "bactspadprok.cli:main"
+bactspadprok-assemble = "bactspadprok.cli:assemble_entry"
+bactspadprok-annotate = "bactspadprok.cli:annotate_entry"
 
 [tool.setuptools.packages.find]
-include = ["prokforge*"]
+include = ["bactspadprok*"]

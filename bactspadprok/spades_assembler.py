@@ -113,7 +113,7 @@ class Spades_Assembler_Class:
         if not self.dry_run and shutil.which("spades.py") is None:
             raise EnvironmentError(
                 "spades.py was not found on PATH. "
-                "Activate your bioinformatics Conda environment (e.g. `conda activate prokforge`)."
+                "Activate your bioinformatics Conda environment (e.g. `conda activate bactspadprok`)."
             )
 
         if not self.dry_run:
@@ -164,7 +164,7 @@ class Spades_Assembler_Class:
             terminal_command_local = shlex.join(command_list)
 
             print("=" * 85)
-            print(f"  PROKFORGE :: SPAdes ASSEMBLY  [{dir_index_local}/{dir_count_local}]")
+            print(f"  BACTSPADPROK :: SPAdes ASSEMBLY  [{dir_index_local}/{dir_count_local}]")
             print(f"  Sample Folder : {each_dir_local}")
             print(f"  Output Prefix : {extraction_dir_name_local}")
             print(f"  Read 1 (R1)   : {r_1_local}")
@@ -191,7 +191,7 @@ class Spades_Assembler_Class:
                 summary["failed"].append(extraction_dir_name_local)
 
         print(
-            f"\n[ProkForge] SPAdes batch summary: "
+            f"\n[BactSpadProk] SPAdes batch summary: "
             f"{len(summary['succeeded'])} succeeded, "
             f"{len(summary['skipped'])} skipped, "
             f"{len(summary['failed'])} failed."

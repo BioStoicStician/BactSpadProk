@@ -4,10 +4,10 @@ import shlex
 import shutil
 import sys
 
-from prokforge import __version__
-from prokforge.make_class import Make_Class
-from prokforge.prokka_annotator_class import Prokka_Annotator_Class
-from prokforge.spades_assembler import Spades_Assembler_Class
+from bactspadprok import __version__
+from bactspadprok.make_class import Make_Class
+from bactspadprok.prokka_annotator_class import Prokka_Annotator_Class
+from bactspadprok.spades_assembler import Spades_Assembler_Class
 
 
 def _parse_extra_args(raw_value):
@@ -181,7 +181,7 @@ def run_full_pipeline(args):
         extra_args=_parse_extra_args(args.prokka_extra),
     )
     if args.dry_run and not os.path.isdir(prokka_executor_object.fasta_files_directory_path):
-        print("\n[ProkForge DRY-RUN] Planned Prokka annotation commands (after SPAdes assembly):")
+        print("\n[BactSpadProk DRY-RUN] Planned Prokka annotation commands (after SPAdes assembly):")
         for idx, prefix in enumerate(asm_summary["succeeded"], start=1):
             fasta_path = os.path.join(prokka_executor_object.fasta_files_directory_path, f"{prefix}.fasta")
             out_dir = os.path.join(prokka_executor_object.prokka_dirs_directory_path, prefix)
@@ -198,7 +198,7 @@ def run_full_pipeline(args):
 
 
 def run_check(args):
-    print(f"ProkForge v{__version__} :: Environment Check")
+    print(f"BactSpadProk v{__version__} :: Environment Check")
     print("-" * 50)
     print(f"Python     : {sys.version.split()[0]}")
     spades_bin = shutil.which("spades.py")
@@ -225,8 +225,8 @@ def run_check(args):
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        prog="prokforge",
-        description="ProkForge: Automated batch prokaryotic genome assembly (SPAdes) and annotation (Prokka).",
+        prog="bactspadprok",
+        description="BactSpadProk: Automated batch prokaryotic genome assembly (SPAdes) and annotation (Prokka).",
     )
     parser.add_argument(
         "-V", "--version",
@@ -341,35 +341,35 @@ def main(argv=None):
     try:
         sys.exit(args.func(args))
     except (FileNotFoundError, EnvironmentError) as exc:
-        print(f"\n[ProkForge ERROR] {exc}", file=sys.stderr)
+        print(f"\n[BactSpadProk ERROR] {exc}", file=sys.stderr)
         sys.exit(1)
 
 
 def assemble_entry(argv=None):
     parser = argparse.ArgumentParser(
-        prog="prokforge-assemble",
-        description="ProkForge standalone SPAdes batch assembler.",
+        prog="bactspadprok-assemble",
+        description="BactSpadProk standalone SPAdes batch assembler.",
     )
     _add_spades_args(parser)
     args = parser.parse_args(argv)
     try:
         sys.exit(run_assemble(args))
     except (FileNotFoundError, EnvironmentError) as exc:
-        print(f"\n[ProkForge ERROR] {exc}", file=sys.stderr)
+        print(f"\n[BactSpadProk ERROR] {exc}", file=sys.stderr)
         sys.exit(1)
 
 
 def annotate_entry(argv=None):
     parser = argparse.ArgumentParser(
-        prog="prokforge-annotate",
-        description="ProkForge standalone Prokka batch annotator.",
+        prog="bactspadprok-annotate",
+        description="BactSpadProk standalone Prokka batch annotator.",
     )
     _add_prokka_args(parser)
     args = parser.parse_args(argv)
     try:
         sys.exit(run_annotate(args))
     except (FileNotFoundError, EnvironmentError) as exc:
-        print(f"\n[ProkForge ERROR] {exc}", file=sys.stderr)
+        print(f"\n[BactSpadProk ERROR] {exc}", file=sys.stderr)
         sys.exit(1)
 
 

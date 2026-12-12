@@ -30,7 +30,7 @@ class Make_Class:
         copied_files = []
         missing_files = []
 
-        print("\n[ProkForge] Collecting SPAdes assembly FASTA files...")
+        print("\n[BactSpadProk] Collecting SPAdes assembly FASTA files...")
         for each_dir in dir_list_local:
             source_local = os.path.join(self.fasta_dirs_path, each_dir, source_filename)
             destination_local = os.path.join(self.fasta_files_path, f"{each_dir}.fasta")
@@ -48,7 +48,7 @@ class Make_Class:
             copied_files.append(each_dir)
 
         print(
-            f"[ProkForge] SPAdes file collection complete: "
+            f"[BactSpadProk] SPAdes file collection complete: "
             f"{len(copied_files)} copied, {len(missing_files)} missing."
         )
         return {"copied": copied_files, "missing": missing_files}
@@ -71,7 +71,7 @@ class Make_Class:
         copied_files = []
         missing_files = []
 
-        print("\n[ProkForge] Collecting Prokka annotation files...")
+        print("\n[BactSpadProk] Collecting Prokka annotation files...")
         for each_dir in dir_list_local:
             for ext in extensions:
                 normalized_ext = ext if ext.startswith(".") else f".{ext}"
@@ -92,7 +92,7 @@ class Make_Class:
                 copied_files.append(filename_local)
 
         print(
-            f"[ProkForge] Prokka file collection complete: "
+            f"[BactSpadProk] Prokka file collection complete: "
             f"{len(copied_files)} copied, {len(missing_files)} missing."
         )
         return {"copied": copied_files, "missing": missing_files}
